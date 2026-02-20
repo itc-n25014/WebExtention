@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>商品詳細 - Global Game Store</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">ホーム</a>
+            <a href="shop.html">一覧</a>
+            <a href="contact.html">お問い合わせ</a>
+        </div>
+    </nav>
+
+    <main class="product-detail">
+        <div class="detail-container">
+            <div class="detail-image">
+                <img src="" alt="商品画像" id="main-img">
+            </div>
+
+            <div class="detail-info">
+                <h1 id="game-title">商品名</h1>
+                <table class="info-table">
+                    <tr>
+                        <th>価格</th>
+                        <td id="game-price">¥0</td>
+                    </tr>
+                    <tr>
+                        <th>ジャンル</th>
+                        <td id="game-genre">ジャンル</td>
+                    </tr>
+                    <tr>
+                        <th>商品説明</th>
+                        <td id="game-desc">説明文がここに入ります。</td>
+                    </tr>
+                </table>
+                <div class="order-section">
+                    <span>数量: </span>
+                    <input type="number" value="1" min="1">
+                    <button class="add-to-cart">カートに入れる</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Global Game Store</p>
+        <p>氏名: 比嘉　隼汰 / 学籍番号: n25014</p>
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        
+        if(params.has('name')) {
+            // URLからデータを取得
+            const name = params.get('name');
+            const price = params.get('price');
+            const img = params.get('img');
+            const genre = params.get('genre');
+            const desc = params.get('desc');
+
+            // HTMLの各要素を書き換え
+            document.getElementById('game-title').innerText = name;
+            document.getElementById('game-price').innerText = "¥" + Number(price).toLocaleString() + " (税込)";
+            document.getElementById('game-genre').innerText = genre;
+            document.getElementById('game-desc').innerText = desc;
+            
+            // 画像パスを設定（images/フォルダの中にあることを想定）
+            // サブフォルダに入れている場合は 'images/sports/' + img などに調整してください
+            document.getElementById('main-img').src = "images/" + img;
+            
+            // ブラウザのタブ名も商品名に変える
+            document.title = name + " - 詳細 | Global Game Store";
+        }
+    </script>
+</body>
+</html>

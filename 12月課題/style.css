@@ -1,0 +1,514 @@
+/* --- 基本設定 --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #f4f4f4; /* 少し落ち着いたグレー */
+    line-height: 1.6;
+}
+
+/* --- ナビゲーション (要件①) --- */
+nav {
+    background-color: #222; /* 濃い黒でゲームサイト風に */
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-container a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+.nav-container a:hover {
+    color: #ff4500; /* ホバーでオレンジに */
+}
+
+/* --- メインコンテンツ --- */
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+/* --- ジャンル見出し --- */
+.genre-title {
+    border-left: 6px solid #ff4500;
+    padding-left: 15px;
+    margin: 50px 0 25px;
+    font-size: 2rem;
+    color: #111;
+    text-transform: uppercase;
+}
+
+/* --- 商品グリッド (要件③) --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 1列に3つ並べる */
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* --- 商品カード (並びを統一する魔法) --- */
+.product-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    display: flex;
+    flex-direction: column; /* 縦に並べる */
+    justify-content: space-between; /* 内容を上下に分散 */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* --- 画像の統一設定 (ここが重要！) --- */
+.product-card img {
+    width: 100%;            /* 横幅をカードいっぱいに */
+    aspect-ratio: 16 / 9;   /* ★横長16:9の比率に全画像を固定 */
+    object-fit: cover;      /* ★はみ出た分は自動カットして歪ませない */
+    background-color: #eee;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.game-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 10px;
+    color: #222;
+}
+
+.price {
+    color: #ff4500;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* --- ページング (要件②) --- */
+.pagination {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 0 4px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.pagination a.active {
+    background-color: #ff4500;
+    color: white;
+    border-color: #ff4500;
+}
+
+/* --- フッター (要件④) --- */
+footer {
+    background-color: #222;
+    color: #999;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* --- お問い合わせフォーム --- */
+.contact-form {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px;
+    border: 1px solid #ccc;
+    box-sizing: border-box; /* 幅の計算を正確に */
+}
+
+.send-btn {
+    background: #222;
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+
+/* 検索バー全体を中央に寄せる */
+.search-bar-section {
+    width: 100%;
+    padding: 40px 0; /* 上下の余白を広げてゆったりさせる */
+    display: flex;
+    justify-content: center; /* 横方向の中央揃え */
+    background-color: #fff; /* 背景を白にして目立たせる */
+}
+
+.search-container {
+    display: flex;
+    width: 80%; /* 画面幅の80%にする（お好みで調整してください） */
+    max-width: 800px; /* 大きくなりすぎないように制限 */
+}
+
+/* 入力欄を大きくする */
+.search-container input {
+    flex: 1; /* ボタン以外のスペースをすべて使う */
+    padding: 15px 20px; /* 内側の余白を増やして大きく見せる */
+    font-size: 1.2rem; /* 文字の大きさをアップ */
+    border: 2px solid #222;
+    border-right: none;
+    border-radius: 8px 0 0 8px; /* 角に丸みをつける */
+    outline: none;
+}
+
+/* 検索ボタンを大きくする */
+.search-container button {
+    padding: 15px 30px; /* ボタンを大きく */
+    font-size: 1.1rem;
+    background-color: #222;
+    color: white;
+    border: 2px solid #222;
+    border-radius: 0 8px 8px 0; /* 角に丸みをつける */
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-container button:hover {
+    background-color: #ff4500;
+    border-color: #ff4500;
+}
+/* --- おすすめバッジ --- */
+.recommend-badge {
+    position: absolute;
+    background: #ff4500;
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 1;
+    border-radius: 0 4px 4px 0;
+    margin-left: -15px; /* カードのパディングに合わせる */
+}
+
+/* カードに相対位置を設定（バッジのため） */
+.product-card {
+    position: relative;
+}}
+/* お問い合わせコンテナ */
+.contact-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.contact-form-section {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.contact-form-section h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2rem;
+    color: #222;
+}
+
+.contact-intro {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* フォームの各グループ */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box; /* paddingが幅を越えないように */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ff4500;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 69, 0, 0.2);
+}
+
+/* 送信ボタン */
+.form-submit {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.submit-btn {
+    padding: 15px 60px;
+    background-color: #222;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #ff4500;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+/* お問い合わせページ全体の背景（グレー系） */
+.contact-main {
+    background-color: #f5f5f5;
+    padding: 60px 0;
+    min-height: calc(100vh - 160px); /* 画面いっぱいに背景色を広げる */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 白いフォームの箱 */
+.contact-box {
+    background-color: #fff;
+    width: 90%;
+    max-width: 600px;
+    padding: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.contact-box h1 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #333;
+    letter-spacing: 2px;
+}
+
+/* 入力欄のスタイル */
+.form-item {
+    margin-bottom: 20px;
+}
+
+.form-item input,
+.form-item textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    background-color: #fafafa;
+    font-size: 1rem;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.form-item input:focus,
+.form-item textarea:focus {
+    border-color: #999;
+}
+
+/* 送信ボタン（グレーのボタン） */
+.send-btn {
+    background-color: #666;
+    color: white;
+    padding: 12px 60px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.send-btn:hover {
+    background-color: #333;
+}
+
+/* フッターのスタイル */
+footer {
+    background-color: #888;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.student-info {
+    margin-top: 10px;
+    opacity: 0.8;
+/* --- 商品詳細画面のモダンデザイン --- */
+.product-detail-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.product-wrapper {
+    display: flex;
+    gap: 50px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+}
+
+/* 画像エリア */
+.product-image-box {
+    flex: 1;
+}
+
+.product-image-box img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* 情報エリア */
+.product-info-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.genre-tag {
+    display: inline-block;
+    background: #eee;
+    color: #666;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 15px;
+    width: fit-content;
+}
+
+#product-name {
+    font-size: 2.5rem;
+    margin: 0 0 15px 0;
+    color: #222;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ff4500; /* アクセントカラー */
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 20px;
+}
+
+/* 購入操作エリア */
+.purchase-section {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.quantity-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.quantity-selector input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 60px;
+    text-align: center;
+}
+
+.add-to-cart-btn {
+    flex: 1;
+    background-color: #222;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #ff4500;
+    transform: translateY(-2px);
+}
+
+/* 商品説明 */
+.product-description h3 {
+    font-size: 1.1rem;
+    border-left: 4px solid #222;
+    padding-left: 10px;
+    margin-bottom: 15px;
+}
+
+.product-description p {
+    color: #666;
+    line-height: 1.8;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+    .product-wrapper {
+        flex-direction: column;
+    }
+}}
